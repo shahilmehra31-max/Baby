@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Moi baby</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+  background:#000;
+  color:#fff;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.scene{
+  position:absolute;
+  opacity:0;
+  text-align:center;
+  transition:opacity 1.2s ease;
+}
+
+.scene.active{
+  opacity:1;
+}
+
+.text{
+  font-size:22px;
+  letter-spacing:1px;
+  line-height:1.6;
+}
+
+/* soft zoom like reel */
+.zoom{
+  animation:zoom 6s linear forwards;
+}
+
+@keyframes zoom{
+  from{transform:scale(1)}
+  to{transform:scale(1.05)}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0b2b08c3b1.mp3">
+</audio>
+
+<div class="scene active zoom">
+  <div class="text">Sometimes…</div>
+</div>
+
+<div class="scene zoom">
+  <div class="text">You meet someone</div>
+</div>
+
+<div class="scene zoom">
+  <div class="text">And they quietly become</div>
+</div>
+
+<div class="scene zoom">
+  <div class="text">Your whole world</div>
+</div>
+
+<div class="scene zoom">
+  <div class="text">Moi baby ❤️</div>
+</div>
+
+<div class="scene zoom">
+  <div class="text">I’m always with you</div>
+</div>
+
+<div class="scene zoom">
+  <div class="text">🤗</div>
+</div>
+
+<script>
+const scenes=document.querySelectorAll('.scene');
+let i=0;
+
+/* timing matches reel-style pauses */
+setInterval(()=>{
+  scenes[i].classList.remove('active');
+  i++;
+  if(i<scenes.length){
+    scenes[i].classList.add('active');
+  }
+},3500);
+</script>
+
+</body>
+</html>
